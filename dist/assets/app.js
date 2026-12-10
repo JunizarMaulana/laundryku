@@ -943,26 +943,3 @@ async function openComplaintForm() {
 init().catch(handleError);
 
 
-.action-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.btn-soft-danger {
-  background: #ffe6e7;
-  color: #b52a35;
-  border: 1px solid #f8c6ca;
-  border-radius: 10px;
-  padding: 5px 11px;
-  font-size: 0.78rem;
-  font-weight: 650;
-  transition: 0.2s;
-}
-
-.btn-soft-danger:hover {
-  background: var(--danger);
-  border-color: var(--danger);
-  color: #fff;
-}
