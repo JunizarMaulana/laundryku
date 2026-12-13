@@ -553,7 +553,7 @@ async function servicesPage() {
       data
         .map(
           (s) =>
-            `<tr><td><b>${esc(s.nama_layanan)}</b></td><td>${rupiah(s.harga_per_kg)}</td><td>${badge(s.aktif ? "Aktif" : "Nonaktif")}</td><td><button class="btn btn-sm btn-outline-primary" data-edit-service='${JSON.stringify(s)}'>Ubah</button></td></tr>`,
+            `<tr><td><b>${esc(s.nama_layanan)}</b></td><td>${rupiah(s.harga_per_kg)}</td><td>${badge(s.aktif ? "Aktif" : "Nonaktif")}</td><td><button class="btn btn-sm btn-outline-primary me-1" data-edit-service='${JSON.stringify(s)}'>Ubah</button><button class="btn btn-sm btn-outline-danger" data-delete-service="${s.id_layanan}" data-service-name="${esc(s.nama_layanan)}">Hapus</button></td></tr>`,
         )
         .join(""),
     ),
@@ -787,6 +787,25 @@ function bindPageEvents() {
         toast("Layanan diperbarui", "success");
         await navigate("services");
       });
+    }),
+  );
+  document.querySelectorAll("[data-delete-service]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const id = Number(b.dataset.deleteService);
+      const name = b.dataset.serviceName;
+      showModal(
+        "Hapus layanan",
+        `<form><p>Apakah Anda yakin ingin menghapus layanan <b>${esc(name)}</b>?</p><div class="d-flex justify-content-end gap-2 mt-4"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button><button type="submit" class="btn btn-danger">Ya, Hapus</button></div></form>`,
+        async () => {
+          const { error } = await supabase
+            .from("layanan")
+            .delete()
+            .eq("id_layanan", id);
+          if (error) throw error;
+          toast("Layanan berhasil dihapus", "success");
+          await navigate("services");
+        },
+      );
     }),
   );
   document.querySelectorAll("[data-order-status]").forEach((s) =>
