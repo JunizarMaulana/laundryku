@@ -155,3 +155,12 @@ laundryku/
 ## Kredit
 
 **Dibuat oleh Kelompok 3 — Mata Kuliah Analisis Perancangan.**
+
+## Kredit & Kontributor
+
+**Dibuat oleh Kelompok 3 — Mata Kuliah Analisis Perancangan.**
+
+* **Junizar Maulana** ([@JunizarMaulana](https://github.com/JunizarMaulana)) — Pengembang Utama & Integrasi Sistem
+* **Gemini (Google AI)** — Asisten Pengembangan, Penyempurnaan Fitur & Debugging
+* **OpenAI Codex** — Asisten Penulisan & Generasi Kode
+* **Supabase** — Layanan Backend, Autentikasi, Database & Storage
